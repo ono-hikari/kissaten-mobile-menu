@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2C1E16" />
+  <title>喫茶 琥珀堂 | モバイルメニュー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="shop-brand">
+          <div class="brand-emblem" aria-hidden="true">☕</div>
+          <div>
+            <p class="brand-kicker" id="shopKicker">MOBILE MENU</p>
+            <h1 class="shop-name" id="shopName">喫茶 琥珀堂</h1>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="言語を切り替え / Switch language"
+        >
+          <span class="lang-pill active" data-lang-label="ja">JP</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-pill" data-lang-label="en">EN</span>
+        </button>
+      </div>
+      <p class="shop-tagline" id="shopTagline"></p>
+      <div class="shop-meta">
+        <span class="meta-chip" id="shopHours"></span>
+        <span class="meta-chip meta-chip-accent" id="morningBadge"></span>
+      </div>
+    </header>
+
+    <!-- 本日のおすすめバナー -->
+    <section class="featured-section" aria-label="おすすめメニュー">
+      <button type="button" class="featured-card" id="featuredCard">
+        <div class="featured-illustration" id="featuredIllustration" aria-hidden="true"></div>
+        <div class="featured-body">
+          <span class="featured-label" id="featuredLabel">本日のおすすめ</span>
+          <h2 class="featured-title" id="featuredTitle"></h2>
+          <p class="featured-desc" id="featuredDesc"></p>
+          <div class="featured-footer">
+            <span class="featured-price" id="featuredPrice"></span>
+            <span class="featured-cta" id="featuredCta">詳しく見る →</span>
+          </div>
+        </div>
+      </button>
+    </section>
+
+    <!-- スティッキーナビ（カテゴリ・絞り込み） -->
+    <nav class="sticky-nav" aria-label="メニューカテゴリ">
+      <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-chip active" data-filter="all" id="filterAll">すべて</button>
+        <button type="button" class="filter-chip" data-filter="hot" id="filterHot">☕ ホット可</button>
+        <button type="button" class="filter-chip" data-filter="ice" id="filterIce">🧊 アイス可</button>
+        <button type="button" class="filter-chip" data-filter="caffeineFree" id="filterNoCaff">🌿 ノンカフェイン</button>
+      </div>
+    </nav>
+
+    <!-- メニュー一覧 -->
+    <main class="menu-main" id="menuMain">
+      <div class="menu-sections" id="menuSections"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <p id="emptyStateText">条件に合うメニューが見つかりませんでした。</p>
+        <button type="button" class="reset-filter-btn" id="resetFilterBtn">絞り込みを解除</button>
+      </div>
+    </main>
+
+    <!-- 店舗インフォメーション -->
+    <footer class="shop-footer">
+      <div class="info-card" id="wifiCard">
+        <h3 class="info-title" id="wifiTitle">店内 Free Wi-Fi</h3>
+        <div class="wifi-grid">
+          <div>
+            <span class="wifi-label">Network</span>
+            <strong class="wifi-value" id="wifiSsid"></strong>
+          </div>
+          <div>
+            <span class="wifi-label">Password</span>
+            <strong class="wifi-value" id="wifiPass"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3 class="info-title" id="paymentTitle">お支払い方法</h3>
+        <div class="payment-list" id="paymentList"></div>
+      </div>
+
+      <p class="footer-notice" id="footerNotice"></p>
+      <p class="footer-credit">
+        <span id="footerShopCopy"></span>
+      </p>
+    </footer>
+
+    <!-- フローティング注文メモバー -->
+    <div class="memo-bar-wrap hidden" id="memoBarWrap">
+      <button type="button" class="memo-bar" id="openMemoBtn">
+        <div class="memo-bar-left">
+          <span class="memo-count-badge" id="memoCountBadge">0</span>
+          <div class="memo-bar-text">
+            <strong id="memoBarLabel">注文メモを見る</strong>
+            <span id="memoBarSub">店員さんへ見せてご注文できます</span>
+          </div>
+        </div>
+        <span class="memo-bar-total" id="memoBarTotal">¥0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 商品詳細ボトムシート -->
+  <div class="sheet-backdrop hidden" id="detailBackdrop" aria-hidden="true">
+    <div
+      class="bottom-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailTitle"
+      id="detailSheet"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="closeDetailBtn" aria-label="閉じる">✕</button>
+
+      <div class="detail-hero">
+        <div class="detail-illustration" id="detailIllustration" aria-hidden="true"></div>
+      </div>
+
+      <div class="detail-content">
+        <div class="detail-badges" id="detailBadges"></div>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <p class="detail-price" id="detailPrice"></p>
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <!-- Hot / Ice 選択 -->
+        <div class="detail-option-group hidden" id="tempOptionGroup">
+          <p class="option-label" id="tempOptionLabel">温度をお選びください</p>
+          <div class="option-pills" id="tempOptionPills"></div>
+        </div>
+
+        <!-- お好みメモ選択 -->
+        <div class="detail-option-group hidden" id="noteOptionGroup">
+          <p class="option-label" id="noteOptionLabel">お好み（任意）</p>
+          <div class="option-pills" id="noteOptionPills"></div>
+        </div>
+
+        <!-- アレルゲン -->
+        <div class="detail-allergens hidden" id="detailAllergens">
+          <span class="allergen-heading" id="allergenHeading">特定原材料等：</span>
+          <span class="allergen-values" id="allergenValues"></span>
+        </div>
+
+        <button type="button" class="primary-btn" id="addToMemoBtn">
+          注文メモに追加する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注文メモ確認シート（店員提示用） -->
+  <div class="sheet-backdrop hidden" id="memoBackdrop" aria-hidden="true">
+    <div
+      class="bottom-sheet memo-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="memoSheetTitle"
+      id="memoSheet"
+    >
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="closeMemoBtn" aria-label="閉じる">✕</button>
+
+      <div class="memo-sheet-header">
+        <h2 class="memo-sheet-title" id="memoSheetTitle">ご注文メモ</h2>
+        <p class="memo-sheet-hint" id="memoSheetHint">
+          こちらの画面をスタッフにお見せいただくか、口頭でお伝えください。
+        </p>
+      </div>
+
+      <div class="memo-items-list" id="memoItemsList"></div>
+
+      <div class="memo-summary">
+        <div class="memo-total-row">
+          <span id="memoTotalLabel">合計（税込）</span>
+          <strong class="memo-total-price" id="memoTotalPrice">¥0</strong>
+        </div>
+        <div class="memo-actions">
+          <button type="button" class="secondary-btn" id="clearMemoBtn">メモを空にする</button>
+          <button type="button" class="primary-btn" id="doneMemoBtn">メニューに戻る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
