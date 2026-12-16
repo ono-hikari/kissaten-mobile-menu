@@ -8,43 +8,40 @@
 
 window.KISSA_CONFIG = {
   shopName: {
-    ja: "喫茶 琥珀堂",
-    en: "KISSA KOHAKUDO"
+    ja: "Re San",
+    en: "Re San"
   },
   tagline: {
-    ja: "自家焙煎ネルドリップ珈琲と昔ながらの洋食・甘味",
-    en: "House-roasted flannel drip coffee & retro sweets"
+    ja: "",
+    en: ""
   },
   hours: {
-    ja: "8:00 – 20:00（L.O. 19:30）／ 火曜定休",
-    en: "8:00 – 20:00 (L.O. 19:30) / Closed Tue"
+    ja: "11:00 – 18:00（L.O. 18:30）／ 水曜定休",
+    en: "11:00 – 18:00 (L.O. 18:30) / Closed Wed"
   },
-  morningHours: {
-    ja: "モーニング 8:00 – 11:00",
-    en: "Morning Set 8:00 – 11:00"
-  },
-  wifi: {
-    enabled: true,
-    ssid: "Kohakudo_Guest",
-    password: "coffee1978"
+  nightHours: {
+    ja: "夜喫茶 18:30 – 22:00",
+    en: "Night Set 18:30 – 22:00"
   },
   payments: {
-    ja: ["現金", "クレジットカード", "交通系IC", "PayPay"],
-    en: ["Cash", "Credit Card", "Suica / IC", "PayPay"]
+    ja: ["現金", "クレジットカード", "QRコード決済"],
+    en: ["Cash", "Credit Card", "QRcode"]
   },
   notice: {
-    ja: "表示価格はすべて税込です。お席でのご飲食は1ドリンク制をお願いしております。",
-    en: "All prices include tax. We kindly ask for one drink order per guest."
+    ja: "表示価格はすべて税込です。",
+    en: "All prices include tax."
   },
   featuredItemId: "cream-soda"
 };
 
 window.KISSA_CATEGORIES = [
   { id: "all", label: { ja: "すべて", en: "All" } },
-  { id: "coffee", label: { ja: "珈琲・紅茶", en: "Coffee & Tea" } },
+  { id: "coffee", label: { ja: "ランチメニュー", en: "Food" } },
+   { id: "soda", label: { ja: "珈琲・紅茶", en: "Drinks" } },
   { id: "soda", label: { ja: "喫茶ドリンク", en: "Retro Drinks" } },
-  { id: "sweets", label: { ja: "自家製スイーツ", en: "Sweets" } },
-  { id: "food", label: { ja: "軽食・モーニング", en: "Food & Morning" } }
+  { id: "sweets", label: { ja: "スイーツ", en: "Sweets" } },
+  { id: "food", label: { ja: "夜メニュー", en: "Night food" } }
+  { id: "food", label: { ja: "お酒", en: "Alchol" } }
 ];
 
 window.KISSA_ALLERGENS = {
