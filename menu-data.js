@@ -44,13 +44,6 @@ window.KISSA_CATEGORIES = [
   { id: "food", label: { ja: "お酒", en: "Alchol" } }
 ];
 
-window.KISSA_ALLERGENS = {
-  milk: { ja: "乳", en: "Milk" },
-  egg: { ja: "卵", en: "Egg" },
-  wheat: { ja: "小麦", en: "Wheat" },
-  soy: { ja: "大豆", en: "Soy" },
-  banana: { ja: "バナナ", en: "Banana" },
-  pork: { ja: "豚肉", en: "Pork" }
 };
 
 window.KISSA_ITEMS = [
